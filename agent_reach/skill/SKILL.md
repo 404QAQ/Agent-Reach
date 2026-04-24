@@ -6,7 +6,7 @@ description: >
   Zero config for 8 channels.
 
   【路由方式】SKILL.md 包含路由表和常用命令，复杂场景需按需阅读对应分类的 references/*.md。
-  分类：search / social (小红书/抖音/微博/推特/B站/V2EX/Reddit) / career(LinkedIn) / dev(github) / web(网页/文章/公众号/RSS) / video(YouTube/B站/播客).
+  分类：search / social (小红书/抖音/微博/推特/B站/V2EX/Reddit) / career(LinkedIn) / dev(github) / web(网页/文章/公众号/RSS) / video(YouTube/B站/播客) / browser(浏览器交互/DOM级/JS渲染).
 
   Use when user asks to search, read, or interact on any supported platform,
   shares a URL, or asks to search the web.
@@ -23,6 +23,7 @@ triggers:
   - career: 招聘/职位/求职/linkedin/领英/找工作
   - dev: github/代码/仓库/gh/issue/pr/分支/commit
   - web: 网页/链接/文章/公众号/微信文章/rss/读一下/打开这个
+  - browser: 浏览器/打开网页/交互/点击/滚动/填表/JS渲染/知乎/动态网页
   - video: youtube/视频/播客/字幕/小宇宙/转录/yt
   - finance: 雪球/股票/stock/xueqiu/行情/基金
 metadata:
@@ -44,6 +45,7 @@ metadata:
 | GitHub/代码 | dev | [references/dev.md](references/dev.md) |
 | 网页/文章/公众号/RSS | web | [references/web.md](references/web.md) |
 | YouTube/B站/播客字幕 | video | [references/video.md](references/video.md) |
+| 浏览器交互/JS渲染/动态网页 | browser | [../../docs/browser.md](../../docs/browser.md) |
 
 ## 零配置快速命令
 
@@ -68,6 +70,11 @@ rdt search "query" --limit 10
 
 # Reddit 读帖 + 评论
 rdt read POST_ID
+
+# 浏览器交互（DOM级，JS渲染）
+mcporter call 'browser-agent.browser_navigate(url: "https://example.com")'
+mcporter call 'browser-agent.browser_click(selector: ".load-more")'
+mcporter call 'browser-agent.browser_close()'
 
 # V2EX 热门
 curl -s "https://www.v2ex.com/api/topics/hot.json" -H "User-Agent: agent-reach/1.0"
@@ -97,6 +104,7 @@ mcporter_list_servers()
 - [开发工具](references/dev.md) — GitHub CLI
 - [网页阅读](references/web.md) — Jina Reader, 微信公众号, RSS
 - [视频播客](references/video.md) — YouTube, B站, 小宇宙
+- [浏览器交互](../../docs/browser.md) — Playwright, JS渲染页面, 点击/滚动/填表
 
 ## 配置渠道
 
